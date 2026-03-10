@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Motivational Quote Generator</title>
+<style>
+  body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(to right, #ff9966, #ff5e62);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+    color: #fff;
+  }
+
+  .quote-box {
+    background: rgba(0,0,0,0.4);
+    padding: 40px;
+    border-radius: 15px;
+    text-align: center;
+    max-width: 500px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+  }
+
+  h1 {
+    margin-bottom: 20px;
+  }
+
+  #quote {
+    font-size: 22px;
+    margin-bottom: 10px;
+  }
+
+  #author {
+    font-weight: bold;
+    margin-bottom: 25px;
+  }
+
+  button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    background: #fff;
+    color: #ff5e62;
+    font-weight: bold;
+    transition: 0.3s;
+  }
+
+  button:hover {
+    background: #ff5e62;
+    color: #fff;
+  }
+</style>
+</head>
+<body>
+
+<div class="quote-box">
+  <h1>Motivational Quote</h1>
+  <p id="quote">Click the button to get inspired!</p>
+  <p id="author"></p>
+  <button onclick="newQuote()">New Quote</button>
+</div>
+
+<script>
+const quotes = [
+  {quote: "The best way to get started is to quit talking and begin doing.", author: "Walt Disney"},
+  {quote: "Don't let yesterday take up too much of today.", author: "Will Rogers"},
+  {quote: "It's not whether you get knocked down, it's whether you get up.", author: "Vince Lombardi"},
+  {quote: "If you are working on something exciting, it will keep you motivated.", author: "Unknown"},
+  {quote: "Success is not in what you have, but who you are.", author: "Bo Bennett"}
+];
+
+function newQuote() {
+  const random = Math.floor(Math.random() * quotes.length);
+  document.getElementById("quote").innerText = quotes[random].quote;
+  document.getElementById("author").innerText = "- " + quotes[random].author;
+}
+</script>
+
+</body>
+</html>
